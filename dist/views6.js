@@ -1,0 +1,400 @@
+'use strict';
+const photoViews=[
+  {
+    "key": "northrop",
+    "name": "Northrop Plaza",
+    "area": "East Bank",
+    "date": "Apr 2026",
+    "fov": 82,
+    "eye": 1.88,
+    "pb": "!4v1797489272037!6m8!1m7!1sqNZljZG3IvCQ-tfYZWGhMA!2m2!1d44.97573952253496!2d-93.23536432057975!3f0!4f11!5f0.6020959604348411",
+    "pano": "qNZljZG3IvCQ-tfYZWGhMA",
+    "lat": 44.97573952253496,
+    "lon": -93.23536432057975,
+    "heading": 0.0,
+    "pitch": 11.0,
+    "x": 0.7083,
+    "z": 82.8681,
+    "known": "The building footprint and 18 juniper locations come from UMN. The south portico has ten columns.",
+    "note": "The exact seat layout, flags, people and sky are not reproduced. The stair profile and canopy heights are estimates."
+  },
+  {
+    "key": "steps",
+    "name": "Northrop steps",
+    "area": "East Bank",
+    "date": "Sep 2015",
+    "fov": 81,
+    "eye": 1.95,
+    "pb": "!4v1797489357827!6m8!1m7!1sN5fbMhCdF1PiZbIYzUTICg!2m2!1d44.9760301866035!2d-93.23532041442918!3f0!4f11!5f0.6275557264239818",
+    "pano": "N5fbMhCdF1PiZbIYzUTICg",
+    "lat": 44.9760301866035,
+    "lon": -93.23532041442918,
+    "heading": 0.0,
+    "pitch": 11.0,
+    "x": 4.1716,
+    "z": 50.5662,
+    "known": "The colonnade and entry bays follow UMN exterior photographs.",
+    "note": "Step spacing, door panels and rails are modeled. Neither visitors nor temporary signs are included."
+  },
+  {
+    "key": "west-walk",
+    "name": "Northrop west approach",
+    "area": "East Bank",
+    "date": "Sep 2015",
+    "fov": 84,
+    "eye": 1.94,
+    "pb": "!4v1797489248012!6m8!1m7!1syc1CBcWxkTR3weXaNsF_eQ!2m2!1d44.97591053805803!2d-93.23575078441236!3f14!4f10!5f0.5513555580027417",
+    "pano": "yc1CBcWxkTR3weXaNsF_eQ",
+    "lat": 44.97591053805803,
+    "lon": -93.23575078441236,
+    "heading": 14.0,
+    "pitch": 10.0,
+    "x": -29.7759,
+    "z": 63.8629,
+    "known": "The pedestrian approach and planting areas use UMN ground cover and sidewalk polygons.",
+    "note": "The plaza has changed since 2015. Seasonal flowers, the event tent, visitors and canopy shapes are not verified."
+  },
+  {
+    "key": "pillsbury",
+    "name": "Pillsbury Hall",
+    "area": "East Bank",
+    "date": "Apr 2026",
+    "fov": 80,
+    "eye": 2.25,
+    "pb": "!4v1797489376460!6m8!1m7!1sKh2udEtdEsJB2zMS6mBwig!2m2!1d44.97720960786756!2d-93.23430529123668!3f156!4f12!5f0.6530859744825106",
+    "pano": "Kh2udEtdEsJB2zMS6mBwig",
+    "lat": 44.97720960786756,
+    "lon": -93.23430529123668,
+    "heading": 156.0,
+    "pitch": 12.0,
+    "x": 84.2425,
+    "z": -80.505,
+    "known": "The footprint and angled frontage use the campus survey. The tower and patterned masonry follow renovation photographs.",
+    "note": "Masonry courses, window reveals and the tower height are estimates. Parked cars and pedestrians are excluded."
+  },
+  {
+    "key": "station",
+    "name": "East Bank Station",
+    "area": "East Bank",
+    "date": "Sep 2022",
+    "fov": 81,
+    "eye": 2.12,
+    "pb": "!4v1797489393821!6m8!1m7!1sovmO7NjkrblYiugcW5T-yw!2m2!1d44.97380504830538!2d-93.23148724521793!3f99!4f1!5f0.6275557264239818",
+    "pano": "ovmO7NjkrblYiugcW5T-yw",
+    "lat": 44.97380504830538,
+    "lon": -93.23148724521793,
+    "heading": 99.0,
+    "pitch": 1.0,
+    "x": 306.5427,
+    "z": 297.8414,
+    "known": "The station uses Metro Transit stops and mapped Green Line tracks along Washington Avenue.",
+    "note": "Platform canopy sections, overhead lines, storefronts and sidewalk fixtures are incomplete."
+  },
+  {
+    "key": "harvard",
+    "name": "Washington & Harvard",
+    "area": "East Bank",
+    "date": "Sep 2022",
+    "fov": 90,
+    "eye": 2.15,
+    "pb": "!4v1797489372830!6m8!1m7!1skx6TbH6QCbdmGavp2gZTQA!2m2!1d44.97381167700605!2d-93.2304731754434!3f122!4f11!5f0.4000000000000002",
+    "pano": "kx6TbH6QCbdmGavp2gZTQA",
+    "lat": 44.97381167700605,
+    "lon": -93.2304731754434,
+    "heading": 122.0,
+    "pitch": 11.0,
+    "x": 386.5353,
+    "z": 297.1004,
+    "known": "The street alignment, crossing paths and building footprints are mapped.",
+    "note": "Glass panels, street markings, pole offsets and signal orientations are estimates. Storefront lettering is incomplete."
+  },
+  {
+    "key": "bridge",
+    "name": "Washington Avenue Bridge",
+    "area": "Mississippi River",
+    "date": "Sep 2015",
+    "fov": 82,
+    "eye": 1.94,
+    "pb": "!4v1797489380092!6m8!1m7!1sg-g6GzEEsDcjUBMHuysbkw!2m2!1d44.97356568971061!2d-93.23780921196185!3f255!4f0!5f0.6020959604348411",
+    "pano": "g-g6GzEEsDcjUBMHuysbkw",
+    "lat": 44.97356568971061,
+    "lon": -93.23780921196185,
+    "heading": 255.0,
+    "pitch": 0.0,
+    "x": -192.1522,
+    "z": 324.4461,
+    "known": "The upper deck follows the mapped river crossing. The covered walkway and roadway occupy different levels.",
+    "note": "Rail sections, pole spacing, deck grades and the far skyline are approximations. Parked bikes are not surveyed."
+  },
+  {
+    "key": "wilson",
+    "name": "Wilson Library",
+    "area": "West Bank",
+    "date": "Sep 2015",
+    "fov": 82,
+    "eye": 1.92,
+    "pb": "!4v1797489393821!6m8!1m7!1sIo0fAYJvgSsOc081eEqLAA!2m2!1d44.97147513219389!2d-93.24367845128495!3f184!4f9!5f0.6020959604348411",
+    "pano": "Io0fAYJvgSsOc081eEqLAA",
+    "lat": 44.97147513219389,
+    "lon": -93.24367845128495,
+    "heading": 184.0,
+    "pitch": 9.0,
+    "x": -655.1597,
+    "z": 556.7416,
+    "known": "The library uses the UMN footprint and faces the West Bank plaza.",
+    "note": "Individual glazing, door hardware, plaza fixtures and construction changes are not surveyed."
+  },
+  {
+    "key": "coffey",
+    "name": "Coffey Hall",
+    "area": "St. Paul",
+    "date": "Oct 2023",
+    "fov": 82,
+    "eye": 1.93,
+    "pb": "!4v1797489393852!6m8!1m7!1sH4eTRLaAnb7x4nwHLFHaaQ!2m2!1d44.98392612476701!2d-93.18555085971025!3f91!4f9!5f0.6020959604348411",
+    "pano": "H4eTRLaAnb7x4nwHLFHaaQ",
+    "lat": 44.98392612476701,
+    "lon": -93.18555085971025,
+    "heading": 91.0,
+    "pitch": 9.0,
+    "x": 3929.4397,
+    "z": -828.1279,
+    "known": "UMN building 02-322 faces the St. Paul lawn. The entrance has a distinct three-bay porch.",
+    "note": "Door fittings, arch profiles, lamp positions and planters have not been surveyed."
+  }
+];
+const surveyNotes=[
+  {
+    "label": "Northrop south façade",
+    "url": "https://commons.wikimedia.org/wiki/File:Northrop_Auditorium_Minneapolis_1.jpg",
+    "source": "AlexiusHoratius · Northrop Auditorium Minneapolis 1 · CC BY-SA 3.0",
+    "date": "March 17, 2010",
+    "observed": "Ten columns, nine paired entry bays, two sets of three wing windows and eight wreaths. The portico is also visible in the UMN building photograph.",
+    "estimated": "Heights, step dimensions, surface relief and distances between the arches and the wall.",
+    "unknown": "Current window treatments, temporary displays, café furniture count and positions."
+  },
+  {
+    "label": "Washington Avenue Bridge exterior",
+    "url": "https://commons.wikimedia.org/wiki/File:Washington_Avenue_Bridge_University_of_Minnesota-Twin_Cities_(17628496993).jpg",
+    "source": "Tony Webster · CC BY 2.0",
+    "date": "Historic exterior view, before the 2026 improvements",
+    "observed": "Globe lights, vertical metal balusters and the maroon pedestrian enclosure.",
+    "estimated": "Fixture spacing and the cross section of the upper deck.",
+    "unknown": "Condition following the 2026 lighting and railing project."
+  },
+  {
+    "label": "Wilson Library",
+    "url": "https://egis.umn.edu/building_photos/site-building/01-204.jpg",
+    "source": "UMN Enterprise GIS · Building 01-204",
+    "date": "Photo date unknown",
+    "observed": "North façade with grouped narrow windows over an inset entrance and corner towers.",
+    "estimated": "The north face has 90 modeled slit windows. Recesses, sizes and side elevations are estimates.",
+    "unknown": "Individual blinds, materials on the opposite side and current ground floor use."
+  },
+  {
+    "label": "Northrop lettering",
+    "url": "https://www.northrop.umn.edu/sites/default/files/public/attachments/northrop_history_by_laura_weber.pdf#page=5",
+    "source": "Northrop · University of Minnesota",
+    "date": "Building history, 2014",
+    "observed": "The inscription is documented in the university history and visible on the face of the building.",
+    "estimated": "Font metrics and carving depth.",
+    "unknown": "Condition of individual engraved letters."
+  },
+  {
+    "label": "Modeled examples",
+    "url": "https://campusmaps.umn.edu/",
+    "source": "University of Minnesota campus map",
+    "date": "Dates vary by site",
+    "observed": "Public locations and routes can be checked against the university map.",
+    "estimated": "The walkable map contains approximate façades and street furniture. Example cars and buses appear only when visiting their showcase stops.",
+    "unknown": "Exact crowds, vehicles, individual reflections, temporary signs, weather and full building interiors."
+  }
+,
+  {
+    "label": "Campus buildings",
+    "source": "UMN Enterprise GIS",
+    "url": "https://www.arcgis.com/home/item.html?id=1b5ab97a79984e32a3b04fd985757fac",
+    "observed": "Building names, IDs and footprint polygons across all three campuses.",
+    "estimated": "Simplified outlines, most heights, materials and façade details.",
+    "unknown": "Exact entrances, window counts, sign locations and hidden elevations.",
+    "date": "Layer edited December 16, 2026"
+  },
+  {
+    "label": "Building heights",
+    "source": "Minnesota Pollution Control Agency, permit 05301050-104, pp. 82–83",
+    "url": "https://scs-public.s3-us-gov-west-1.amazonaws.com/env_production/oid333/did200071/pid_213606/project-documents/UMN%20TSD.pdf#page=82",
+    "observed": "The permit model lists dimensions for selected buildings.",
+    "estimated": "Other heights use floor area, building type or individual overrides.",
+    "unknown": "Actual roof tiers and mechanical equipment.",
+    "date": "Measurement dates unknown"
+  },
+  {
+    "label": "Trees",
+    "source": "UMN Landcare and OpenStreetMap contributors",
+    "url": "https://www.arcgis.com/home/item.html?id=91f436fdcea14b83b9fd3da2cd3affc9",
+    "observed": "9,480 trunk locations match Landcare and 3,187 match OpenStreetMap at the model’s 0.1 m precision.",
+    "estimated": "Missing trunk diameters, heights, branching and canopy shapes.",
+    "unknown": "Current condition, exact foliage and trees absent from both inventories.",
+    "date": "Landcare layer edited December 11, 2026"
+  },
+  {
+    "label": "Ground cover",
+    "source": "UMN Landcare",
+    "url": "https://www.arcgis.com/home/item.html?id=f69898a531bb40dba0d615f4e32a7b28",
+    "observed": "Mapped lawn, planting, mulch, natural and paved areas.",
+    "estimated": "Simplified boundaries and material colors.",
+    "unknown": "Surface wear, temporary work and seasonal appearance.",
+    "date": "Layer edited December 14, 2026"
+  },
+  {
+    "label": "Campus sidewalks",
+    "source": "UMN Enterprise GIS",
+    "url": "https://www.arcgis.com/home/item.html?id=26f1ec9550e449f69cdbf029c22f9215",
+    "observed": "Sidewalk polygons from campus drawings and aerial imagery.",
+    "estimated": "Path edges and transitions between elevations.",
+    "unknown": "Later changes, curb cuts and accessible entrances.",
+    "date": "March 2010 base, Minneapolis update in spring 2013"
+  },
+  {
+    "label": "Streets and crossings",
+    "source": "© OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright",
+    "observed": "Street and rail alignments, crossing paths, mapped objects and nearby building outlines.",
+    "estimated": "Missing lane widths, painted stripes, pole offsets and signal orientation.",
+    "unknown": "Exact fixture counts, signal phases and current pavement details.",
+    "date": "Map edits through December 16, 2026"
+  },
+  {
+    "label": "Mississippi River and bridges",
+    "source": "OpenStreetMap relation 21481972 and bridge outlines",
+    "url": "https://www.openstreetmap.org/relation/21481972",
+    "observed": "Mapped shoreline and bridge alignments.",
+    "estimated": "Simplified banks, fixed water level, deck grades and support geometry.",
+    "unknown": "Water level on the photo date and exact pier locations.",
+    "date": "Field survey dates unknown"
+  },
+  {
+    "label": "Terrain",
+    "source": "USGS 3D Elevation Program",
+    "url": "https://www.usgs.gov/3d-elevation-program",
+    "observed": "Elevation samples across the campus and river valley.",
+    "estimated": "The model uses an 8 m grid and adjusts grades near plazas, bridges and rail lines.",
+    "unknown": "Fine slopes, steps and differences below the grid spacing.",
+    "date": "Acquisition date unknown"
+  },
+  {
+    "label": "Campus bus stops",
+    "source": "University of Minnesota bus stop inventory",
+    "url": "https://www.arcgis.com/home/item.html?id=984cab448d01453c9233be39239f005d",
+    "observed": "57 distinct campus stop numbers, with names, routes and mapped points.",
+    "estimated": "Shelter dimensions, orientation and sign layouts.",
+    "unknown": "Vehicle position, passengers and temporary detours at any given time.",
+    "date": "Records edited September 4 to October 6, 2026"
+  },
+  {
+    "label": "Regional transit",
+    "source": "Metro Transit and Metropolitan Council GTFS",
+    "url": "https://www.metrotransit.org",
+    "observed": "Regional stop records and East Bank and West Bank station IDs.",
+    "estimated": "Platform centers, lengths, rail spacing and canopy geometry.",
+    "unknown": "Exact station furnishings and live service conditions.",
+    "date": "Feed valid December 12, 2026 to January 29, 2027"
+  }
+];
+
+photoViews.push(...[
+  {
+    "key": "water-tower",
+    "name": "Spherical Water Tank",
+    "area": "St. Paul",
+    "date": "Sep 2015",
+    "pano": "7aaOzmSKppF49BGz_61gDQ",
+    "lat": 44.987571,
+    "lon": -93.1843432,
+    "heading": 212.7,
+    "pitch": 36,
+    "modelYaw": 206.25,
+    "x": 4024.4314,
+    "z": -1233.2476,
+    "known": "The white flared shaft and maroon M are visible from the path. The tank profile uses 2022 elevation returns.",
+    "note": "The lower hemisphere and upper shaft are partly occluded. Model north is corrected by 6.45° against the tank center. The lettering and eye height are approximate.",
+    "pb": "!4v1797489357827!6m8!1m7!1s7aaOzmSKppF49BGz_61gDQ!2m2!1d44.987571!2d-93.1843432!3f212.7!4f36!5f0.526069811667587",
+    "fov": 85,
+    "eye": 1.96
+  },
+  {
+    "key": "bailey",
+    "name": "Bailey Hall",
+    "area": "St. Paul",
+    "date": "Oct 2016",
+    "pano": "a5iMzTnjV9V-HjrFm_YmtQ",
+    "lat": 44.9853504,
+    "lon": -93.1864176,
+    "heading": 90,
+    "pitch": 5,
+    "x": 3860.9853,
+    "z": -986.3681,
+    "known": "The west courtyard has red brick and dark paired windows. The UMN footprint fixes the wings.",
+    "note": "Trees obscure several bays. Planting density, window spacing and the driveway edge are approximate.",
+    "pb": "!4v1797489357827!6m8!1m7!1sa5iMzTnjV9V-HjrFm_YmtQ!2m2!1d44.9853504!2d-93.1864176!3f90!4f5!5f0.526069811667587",
+    "fov": 85,
+    "eye": 1.96
+  },
+  {
+    "key": "bell",
+    "name": "Bell Museum",
+    "area": "St. Paul",
+    "date": "May 2026",
+    "pano": "XlzaoH7Y8587VRdDDuhs-A",
+    "lat": 44.9912677,
+    "lon": -93.1872419,
+    "heading": 270.2,
+    "pitch": 5,
+    "x": 3795.5848,
+    "z": -1643.9278,
+    "known": "The east elevation includes a dark ribbed screen with a taller gray volume behind it.",
+    "note": "Glazing, screen spacing, tree silhouettes and steel details are approximate.",
+    "pb": "!4v1797489357827!6m8!1m7!1sXlzaoH7Y8587VRdDDuhs-A!2m2!1d44.9912677!2d-93.1872419!3f270.2!4f5!5f0.526069811667587",
+    "fov": 85,
+    "eye": 2.5
+  }
+]);
+surveyNotes.push(...[
+  {
+    "label": "Building profiles & water tank",
+    "url": "https://www.usgs.gov/3d-elevation-program",
+    "source": "USGS 3DEP \u00b7 MN Central Mississippi River B22 \u00b7 blocks 4 and 5",
+    "date": "2022 lidar",
+    "observed": "Roof elevation samples in the University building polygons. The St. Paul tank fits a sphere about 10.5 m across.",
+    "estimated": "Roof terraces, structural steps and sloped roofs come from grouped first returns. Background buildings without usable height data retain estimated massing.",
+    "unknown": "Canopy interference, small vents, later renovations and roof surfaces hidden below overhangs."
+  },
+  {
+    "label": "Entrances & outdoor fixtures",
+    "url": "https://services1.arcgis.com/NEfPUcqTuMvqwoCp/arcgis/rest/services/Accessible_Exterior_Entrances/FeatureServer",
+    "source": "University of Minnesota \u00b7 Campus Maps and facilities layers",
+    "date": "Campus GIS and OpenStreetMap extracts",
+    "observed": "Mapped doors, lights, racks, help phones, plaques, flagpoles and cycle facilities.",
+    "estimated": "Door widths and graphics, fixture forms, base elevations and some orientations.",
+    "unknown": "Exact hardware, printed text and objects missing from the source layer."
+  },
+  {
+    "label": "Facades & residences",
+    "url": "https://campusmaps.umn.edu/",
+    "source": "UMN Campus Maps \u00b7 Housing & Residential Life",
+    "date": "Multiple dates, including archival photos",
+    "observed": "Wall colors, window types and roof forms from the available views. Some housing blocks share a community reference.",
+    "estimated": "Bay spacing and approximate floor divisions on model walls. Open a building\u2019s Details for available sources.",
+    "unknown": "Individual window counts, hidden elevations and facade alterations since photography."
+  }
+]);
+
+surveyNotes.push({
+  label:'Campus coverage and planting',
+  source:'University of Minnesota · Landcare',
+  url:'https://facilities.umn.edu/landcare',
+  date:'Campus records and 2022 elevation samples',
+  observed:'397 UMN records include 388 building or site IDs, seven garages, one tunnel and the pedestrian bridge. Eleven outlying sites use seven separate local maps. The building directory keeps same-name addresses separate.',
+  estimated:'3,453 tree heights and 128 crown radii are estimated from LiDAR. Elsewhere tree size follows available trunk data. The 206 photo links include historical and shared views. A further 77 homes use neighborhood references.',
+  unknown:'Individual branches, exact door fittings, unobserved elevations and interiors. Below-grade facilities open at the associated surface building.'
+});
